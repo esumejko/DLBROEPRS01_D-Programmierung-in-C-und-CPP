@@ -11,7 +11,6 @@ SerialManager::SerialManager(QObject *parent)
     connect(&m_port, &QSerialPort::readyRead, this, &SerialManager::onReadyRead);
     connect(&m_port, &QSerialPort::errorOccurred, this, &SerialManager::onSerialError);
     connect(&m_timeoutTimer, &QTimer::timeout, this, &SerialManager::onTimeout);
-    //connect(&m_pingTimer, &QTimer::timeout, this, [this]{ sendLine("PING"); });
     connect(&m_pingTimer, &QTimer::timeout, this, [this]{sendLine(Protocol::Ping);});
     connect(&m_portWatcher, &QFutureWatcher<QList<PortEntry>>::finished, this, [this]()
     {
@@ -19,8 +18,6 @@ SerialManager::SerialManager(QObject *parent)
         emit logMessage(QString("COM-Ports aktualisiert: %1 gefunden").arg(ports.size()));
         emit portsUpdated(ports);
     });
-
-    //ConnectionState m_state = ConnectionState::Disconnected;
 }
 
 void SerialManager::setState(ConnectionState state)
@@ -234,7 +231,6 @@ void SerialManager::onSerialError(QSerialPort::SerialPortError error)
 
 void SerialManager::sendCalculation(const QString &calc)
 {
-    //const QString line = calc.trimmed();
     const QString line = calc.simplified();
 
     if (m_state != ConnectionState::Ready || line.isEmpty())

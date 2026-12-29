@@ -15,7 +15,6 @@ DataLogger::DataLogger(QObject *parent)
     QString directory = QCoreApplication::applicationDirPath();
 
     //Fallback: Benutzerordner
-    //if (!QFileInfo(directory).isWritable())
     QFile testFile(QDir(directory).filePath("ArduinoTaschenrechner.log"));
     if (!testFile.open(QIODevice::WriteOnly | QIODevice::Append))
     {

@@ -150,7 +150,6 @@ void MainWindow::updateUI(SerialManager::ConnectionState state)
 void MainWindow::appendToOutput(const QString &message)
 {
     QString timestamp = QDateTime::currentDateTime().toString("hh:mm:ss");
-    //ui->textBrowser->append("[" + timestamp + "] " + message);
     ui->textBrowser->append("<span>[" + timestamp + "]" + message.toHtmlEscaped() + "</span>");
 }
 
@@ -204,7 +203,6 @@ void MainWindow::sendCalculation()
     if (serialManager->state() != SerialManager::ConnectionState::Ready)
         return;
 
-    //const QString calculation = ui->inputCalculation->text().trimmed();
     const QString calculation = ui->inputCalculation->text().simplified();
 
     if (calculation.isEmpty())
